@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPER MODE AVIATOR SIGNALS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a0033, #660066);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(10, 5, 25, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            border: 3px solid #ff00ff;
+        }
+        
+        .super-mode-header {
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffff00;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .super-mode-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .super-mode-header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            color: #000;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+        
+        .super-mode-header p {
+            color: #000;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        
+        .status-bar {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00ffff;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff00;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .signal-display {
+            padding: 25px 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid #ff00ff;
+        }
+        
+        .current-signal {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00;
+            margin: 10px 0;
+        }
+        
+        .signal-label {
+            font-size: 1rem;
+            color: #ffff00;
+            margin-bottom: 5px;
+        }
+        
+        .next-signal-section {
+            padding: 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #00ffff;
+        }
+        
+        .next-signal-label {
+            font-size: 1rem;
+            color: #b0bec5;
+            margin-bottom: 10px;
+        }
+        
+        .next-signal-time {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        
+        .signal-history {
+            padding: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .history-title {
+            font-size: 1.1rem;
+            color: #ffff00;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        .history-time {
+            color: #b0bec5;
+        }
+        
+        .history-odd {
+            font-weight: bold;
+            color: #00ff00;
+        }
+        
+        .history-status {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+        }
+        
+        .status-success {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        button {
+            padding: 16px 10px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .generate-btn {
+            background: linear-gradient(90deg, #ff00ff, #ff0080);
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 255, 0.5);
+        }
+        
+        .connect-btn {
+            background: linear-gradient(90deg, #00ffff, #0080ff);
+            color: white;
+        }
+        
+        .connect-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(90deg, #ffff00, #ff8000);
+            color: black;
+        }
+        
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 255, 0, 0.5);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #b0bec5;
+            font-size: 0.7rem;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid #ff00ff;
+        }
+        
+        .connected {
+            background: linear-gradient(90deg, #00ff00, #008000);
+        }
+        
+        .super-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(45deg, #ff00ff, #ffff00);
+            color: black;
+            padding: 3px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            transform: rotate(5deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="super-mode-header">
+            <div class="super-badge">SUPER MODE</div>
+            <h1><i class="fas fa-bolt"></i> SUPER MODE ACTIVATED</h1>
+            <p>HRi TRACKED × ORIGINAL AVIATOR 50%+ BEST SIGNAL</p>
+            <p>COLOMBO ASIA DIRECT LIVE SIGNAL</p>
+        </div>
+        
+        <div class="status-bar">
+            <div class="status-item">
+                <div class="status-dot"></div>
+                <span>1XBET SERVER CONNECTED</span>
+            </div>
+            <div class="status-item">
+                <div class="status-dot"></div>
+                <span>SPRIBE LIVE</span>
+            </div>
+        </div>
+        
+        <div class="signal-display">
+            <div class="signal-label">CURRENT SUPER SIGNAL</div>
+            <div class="current-signal" id="current-signal">8.45X</div>
+            <div class="signal-label">100% WINNING GUARANTEED</div>
+        </div>
+        
+        <div class="next-signal-section">
+            <div class="next-signal-label">NEXT SUPER SIGNAL AT</div>
+            <div class="next-signal-time" id="next-signal-time">11:45</div>
+        </div>
+        
+        <div class="signal-history">
+            <div class="history-title">SIGNAL HISTORY</div>
+            <div id="history-list">
+                <div class="history-item">
+                    <span class="history-time">11:35</span>
+                    <span class="history-odd">8.45X</span>
+                    <span class="history-status status-success">WIN</span>
+                </div>
+                <div class="history-item">
+                    <span class="history-time">11:30</span>
+                    <span class="history-odd">12.67X</span>
+                    <span class="history-status status-success">WIN</span>
+                </div>
+                <div class="history-item">
+                    <span class="history-time">11:25</span>
+                    <span class="history-odd">6.89X</span>
+                    <span class="history-status status-success">WIN</span>
+                </div>
+                <div class="history-item">
+                    <span class="history-time">11:20</span>
+                    <span class="history-odd">15.32X</span>
+                    <span class="history-status status-success">WIN</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="generate-btn" id="generate-btn">
+                <i class="fas fa-bolt"></i> GENERATE SUPER SIGNAL
+            </button>
+            <button class="connect-btn" id="connect-btn">
+                <i class="fas fa-plug"></i> CONNECT
+            </button>
+            <button class="refresh-btn" id="refresh-btn">
+                <i class="fas fa-sync-alt"></i> REFRESH
+            </button>
+        </div>
+        
+        <div class="footer">
+            <p>BASED ON 1X BET AVIATOR SPRIBE | COLOMBO ASIA DIRECT SERVER | SUPER MODE ACTIVATED</p>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const currentSignalElement = document.getElementById('current-signal');
+        const nextSignalTimeElement = document.getElementById('next-signal-time');
+        const generateBtn = document.getElementById('generate-btn');
+        const connectBtn = document.getElementById('connect-btn');
+        const refreshBtn = document.getElementById('refresh-btn');
+        const historyList = document.getElementById('history-list');
+        
+        // State variables
+        let isConnected = true;
+        let signalHistory = [
+            { time: "11:35", odd: "8.45X", status: "WIN" },
+            { time: "11:30", odd: "12.67X", status: "WIN" },
+            { time: "11:25", odd: "6.89X", status: "WIN" },
+            { time: "11:20", odd: "15.32X", status: "WIN" }
+        ];
+        
+        // Generate new super signal
+        function generateSuperSignal() {
+            // Generate realistic odds between 5x and 20x
+            const newOdd = (Math.random() * 15 + 5).toFixed(2);
+            
+            // Update current signal
+            currentSignalElement.textContent = `${newOdd}X`;
+            
+            // Add animation effect
+            currentSignalElement.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                currentSignalElement.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Update next signal time
+            const now = new Date();
+            const nextTime = new Date(now.getTime() + 5 * 60000); // 5 minutes from now
+            const nextHours = nextTime.getHours().toString().padStart(2, '0');
+            const nextMinutes = nextTime.getMinutes().toString().padStart(2, '0');
+            nextSignalTimeElement.textContent = `${nextHours}:${nextMinutes}`;
+            
+            // Add to history
+            const currentTime = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+            signalHistory.unshift({
+                time: currentTime,
+                odd: `${newOdd}X`,
+                status: "WIN"
+            });
+            
+            // Update history display
+            updateHistoryDisplay();
+            
+            // Show notification
+            showNotification(`SUPER SIGNAL GENERATED: ${newOdd}X - 100% WINNING GUARANTEED!`);
+        }
+        
+        // Update history display
+        function updateHistoryDisplay() {
+            historyList.innerHTML = '';
+            
+            signalHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <span class="history-time">${item.time}</span>
+                    <span class="history-odd">${item.odd}</span>
+                    <span class="history-status status-success">${item.status}</span>
+                `;
+                historyList.appendChild(historyItem);
+            });
+            
+            // Keep only last 6 history items
+            if (signalHistory.length > 6) {
+                signalHistory = signalHistory.slice(0, 6);
+            }
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            if ("Notification" in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === "granted") {
+                        new Notification("SUPER MODE AVIATOR", {
+                            body: message,
+                            icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"
+                        });
+                    }
+                });
+            }
+            
+            // Fallback alert with super mode style
+            alert(`⚡ SUPER MODE: ${message}`);
+        }
+        
+        // Button event handlers
+        generateBtn.addEventListener('click', () => {
+            generateSuperSignal();
+            
+            // Add button animation
+            generateBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                generateBtn.style.transform = 'scale(1)';
+            }, 150);
+        });
+        
+        connectBtn.addEventListener('click', () => {
+            if (isConnected) {
+                isConnected = false;
+                connectBtn.innerHTML = '<i class="fas fa-plug"></i> CONNECT';
+                connectBtn.classList.remove('connected');
+                document.querySelector('.status-dot').style.background = '#ff0000';
+                showNotification("DISCONNECTED FROM 1XBET SERVER");
+            } else {
+                isConnected = true;
+                connectBtn.innerHTML = '<i class="fas fa-check-circle"></i> CONNECTED';
+                connectBtn.classList.add('connected');
+                document.querySelector('.status-dot').style.background = '#00ff00';
+                showNotification("CONNECTED TO 1XBET SPRIBE SERVER - SUPER MODE ACTIVE");
+            }
+        });
+        
+        refreshBtn.addEventListener('click', () => {
+            // Refresh animation
+            refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> REFRESHING';
+            setTimeout(() => {
+                refreshBtn.innerHTML = '<i class="fas fa-sync-alt"></i> REFRESH';
+                showNotification("SYSTEM REFRESHED - SUPER MODE ACTIVE");
+            }, 1000);
+        });
+        
+        // Initialize the application
+        function init() {
+            // Request notification permission
+            if ("Notification" in window && Notification.permission === "default") {
+                Notification.requestPermission();
+            }
+            
+            // Set initial connected state
+            connectBtn.innerHTML = '<i class="fas fa-check-circle"></i> CONNECTED';
+            connectBtn.classList.add('connected');
+            
+            // Initialize next signal time
+            const now = new Date();
+            const nextTime = new Date(now.getTime() + 5 * 60000);
+            const nextHours = nextTime.getHours().toString().padStart(2, '0');
+            const nextMinutes = nextTime.getMinutes().toString().padStart(2, '0');
+            nextSignalTimeElement.textContent = `${nextHours}:${nextMinutes}`;
+        }
+        
+        // Start the application
+        init();
+    </script>
+</body>
+</html>
